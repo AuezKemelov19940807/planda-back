@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { CreateUserDto } from './dto/create.user.dto';
 import { prisma } from '../lib/prisma.js';
 import * as bcrypt from 'bcrypt';

@@ -12,6 +12,9 @@ export class CategoryType {
   @Field()
   name: string;
 
+  @Field(() => String, { nullable: true })
+  icon?: string | null;
+
   @Field(() => TransactionType)
   type!: TransactionType;
 

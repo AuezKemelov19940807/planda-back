@@ -3,7 +3,7 @@ import { prisma } from '../lib/prisma.js';
 import { GraphQLError } from 'graphql';
 import { CreateTransactionDto } from './dto/create.transaction.dto.js';
 import { UpdateTransactionDto } from './dto/update.transaction.dto.js';
-import { TransactionType } from '../generated/prisma/enums.js';
+import { TransactionType } from '../generated/prisma/client.js';
 
 @Injectable()
 export class TransactionService {
@@ -80,33 +80,33 @@ export class TransactionService {
     };
   }
 
-  async get(userId: string, financeSpaceId: string) {
-    const financeSpace = await prisma.financeSpace.findFirst({
-      where: {
-        id: financeSpaceId,
-        finance: {
-          userId,
+async get(userId: string, financeSpaceId: string) {
+  await this.findOwnSpace(userId, financeSpaceId);
+
+  const transactions = await prisma.transaction.findMany({
+    where: {
+      financeSpaceId,
+    },
+    include: {
+      categoryRef: {
+        select: {
+          id: true,
+          name: true,
+          icon: true,
+          type: true,
         },
       },
-    });
+    },
+    orderBy: {
+      date: 'desc',
+    },
+  });
 
-    if (!financeSpace) {
-      throw new GraphQLError('Finance Space Not Found', {
-        extensions: {
-          code: 'NOT_FOUND',
-        },
-      });
-    }
-
-    return prisma.transaction.findMany({
-      where: {
-        financeSpaceId,
-      },
-      orderBy: {
-        date: 'desc',
-      },
-    });
-  }
+  return transactions.map(({ categoryRef, ...transaction }) => ({
+    ...transaction,
+    category: categoryRef,
+  }));
+}
 
   async create(userId: string, input: CreateTransactionDto) {
     const { financeSpaceId, type, amount, categoryId, comment, date } = input;

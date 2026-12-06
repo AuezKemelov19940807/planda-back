@@ -61,6 +61,7 @@ export class CategoryService {
         data: {
           name: input.name.trim(),
           type: input.type,
+          icon: input.icon,
           financeSpace: {
             connect: {
               id: financeSpace.id,
@@ -115,6 +116,7 @@ export class CategoryService {
         },
         data: {
           name: input.name.trim(),
+          icon: input.icon,
         },
       });
     } catch (error) {

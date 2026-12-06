@@ -79,6 +79,7 @@ export const CategoryScalarFieldEnum = {
   financeSpaceId: 'financeSpaceId',
   name: 'name',
   type: 'type',
+  icon: 'icon',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

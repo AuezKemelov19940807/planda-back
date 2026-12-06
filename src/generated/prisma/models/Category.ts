@@ -29,6 +29,7 @@ export type CategoryMinAggregateOutputType = {
   financeSpaceId: string | null
   name: string | null
   type: $Enums.TransactionType | null
+  icon: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -38,6 +39,7 @@ export type CategoryMaxAggregateOutputType = {
   financeSpaceId: string | null
   name: string | null
   type: $Enums.TransactionType | null
+  icon: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -47,6 +49,7 @@ export type CategoryCountAggregateOutputType = {
   financeSpaceId: number
   name: number
   type: number
+  icon: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -58,6 +61,7 @@ export type CategoryMinAggregateInputType = {
   financeSpaceId?: true
   name?: true
   type?: true
+  icon?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -67,6 +71,7 @@ export type CategoryMaxAggregateInputType = {
   financeSpaceId?: true
   name?: true
   type?: true
+  icon?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -76,6 +81,7 @@ export type CategoryCountAggregateInputType = {
   financeSpaceId?: true
   name?: true
   type?: true
+  icon?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -158,6 +164,7 @@ export type CategoryGroupByOutputType = {
   financeSpaceId: string
   name: string
   type: $Enums.TransactionType
+  icon: string | null
   createdAt: Date
   updatedAt: Date
   _count: CategoryCountAggregateOutputType | null
@@ -188,6 +195,7 @@ export type CategoryWhereInput = {
   financeSpaceId?: Prisma.StringFilter<"Category"> | string
   name?: Prisma.StringFilter<"Category"> | string
   type?: Prisma.EnumTransactionTypeFilter<"Category"> | $Enums.TransactionType
+  icon?: Prisma.StringNullableFilter<"Category"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Category"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Category"> | Date | string
   financeSpace?: Prisma.XOR<Prisma.FinanceSpaceScalarRelationFilter, Prisma.FinanceSpaceWhereInput>
@@ -199,6 +207,7 @@ export type CategoryOrderByWithRelationInput = {
   financeSpaceId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  icon?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   financeSpace?: Prisma.FinanceSpaceOrderByWithRelationInput
@@ -214,6 +223,7 @@ export type CategoryWhereUniqueInput = Prisma.AtLeast<{
   financeSpaceId?: Prisma.StringFilter<"Category"> | string
   name?: Prisma.StringFilter<"Category"> | string
   type?: Prisma.EnumTransactionTypeFilter<"Category"> | $Enums.TransactionType
+  icon?: Prisma.StringNullableFilter<"Category"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Category"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Category"> | Date | string
   financeSpace?: Prisma.XOR<Prisma.FinanceSpaceScalarRelationFilter, Prisma.FinanceSpaceWhereInput>
@@ -225,6 +235,7 @@ export type CategoryOrderByWithAggregationInput = {
   financeSpaceId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  icon?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.CategoryCountOrderByAggregateInput
@@ -240,6 +251,7 @@ export type CategoryScalarWhereWithAggregatesInput = {
   financeSpaceId?: Prisma.StringWithAggregatesFilter<"Category"> | string
   name?: Prisma.StringWithAggregatesFilter<"Category"> | string
   type?: Prisma.EnumTransactionTypeWithAggregatesFilter<"Category"> | $Enums.TransactionType
+  icon?: Prisma.StringNullableWithAggregatesFilter<"Category"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Category"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Category"> | Date | string
 }
@@ -248,6 +260,7 @@ export type CategoryCreateInput = {
   id?: string
   name: string
   type: $Enums.TransactionType
+  icon?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   financeSpace: Prisma.FinanceSpaceCreateNestedOneWithoutCategoriesInput
@@ -259,6 +272,7 @@ export type CategoryUncheckedCreateInput = {
   financeSpaceId: string
   name: string
   type: $Enums.TransactionType
+  icon?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutCategoryRefInput
@@ -268,6 +282,7 @@ export type CategoryUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   financeSpace?: Prisma.FinanceSpaceUpdateOneRequiredWithoutCategoriesNestedInput
@@ -279,6 +294,7 @@ export type CategoryUncheckedUpdateInput = {
   financeSpaceId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutCategoryRefNestedInput
@@ -289,6 +305,7 @@ export type CategoryCreateManyInput = {
   financeSpaceId: string
   name: string
   type: $Enums.TransactionType
+  icon?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -297,6 +314,7 @@ export type CategoryUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -306,6 +324,7 @@ export type CategoryUncheckedUpdateManyInput = {
   financeSpaceId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -321,6 +340,7 @@ export type CategoryCountOrderByAggregateInput = {
   financeSpaceId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  icon?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -330,6 +350,7 @@ export type CategoryMaxOrderByAggregateInput = {
   financeSpaceId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  icon?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -339,6 +360,7 @@ export type CategoryMinOrderByAggregateInput = {
   financeSpaceId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  icon?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -364,6 +386,10 @@ export type StringFieldUpdateOperationsInput = {
 
 export type EnumTransactionTypeFieldUpdateOperationsInput = {
   set?: $Enums.TransactionType
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -430,6 +456,7 @@ export type CategoryCreateWithoutFinanceSpaceInput = {
   id?: string
   name: string
   type: $Enums.TransactionType
+  icon?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   transactions?: Prisma.TransactionCreateNestedManyWithoutCategoryRefInput
@@ -439,6 +466,7 @@ export type CategoryUncheckedCreateWithoutFinanceSpaceInput = {
   id?: string
   name: string
   type: $Enums.TransactionType
+  icon?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   transactions?: Prisma.TransactionUncheckedCreateNestedManyWithoutCategoryRefInput
@@ -478,6 +506,7 @@ export type CategoryScalarWhereInput = {
   financeSpaceId?: Prisma.StringFilter<"Category"> | string
   name?: Prisma.StringFilter<"Category"> | string
   type?: Prisma.EnumTransactionTypeFilter<"Category"> | $Enums.TransactionType
+  icon?: Prisma.StringNullableFilter<"Category"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Category"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Category"> | Date | string
 }
@@ -486,6 +515,7 @@ export type CategoryCreateWithoutTransactionsInput = {
   id?: string
   name: string
   type: $Enums.TransactionType
+  icon?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   financeSpace: Prisma.FinanceSpaceCreateNestedOneWithoutCategoriesInput
@@ -496,6 +526,7 @@ export type CategoryUncheckedCreateWithoutTransactionsInput = {
   financeSpaceId: string
   name: string
   type: $Enums.TransactionType
+  icon?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -520,6 +551,7 @@ export type CategoryUpdateWithoutTransactionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   financeSpace?: Prisma.FinanceSpaceUpdateOneRequiredWithoutCategoriesNestedInput
@@ -530,6 +562,7 @@ export type CategoryUncheckedUpdateWithoutTransactionsInput = {
   financeSpaceId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -538,6 +571,7 @@ export type CategoryCreateManyFinanceSpaceInput = {
   id?: string
   name: string
   type: $Enums.TransactionType
+  icon?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -546,6 +580,7 @@ export type CategoryUpdateWithoutFinanceSpaceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.TransactionUpdateManyWithoutCategoryRefNestedInput
@@ -555,6 +590,7 @@ export type CategoryUncheckedUpdateWithoutFinanceSpaceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transactions?: Prisma.TransactionUncheckedUpdateManyWithoutCategoryRefNestedInput
@@ -564,6 +600,7 @@ export type CategoryUncheckedUpdateManyWithoutFinanceSpaceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  icon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -604,6 +641,7 @@ export type CategorySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   financeSpaceId?: boolean
   name?: boolean
   type?: boolean
+  icon?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   financeSpace?: boolean | Prisma.FinanceSpaceDefaultArgs<ExtArgs>
@@ -616,6 +654,7 @@ export type CategorySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   financeSpaceId?: boolean
   name?: boolean
   type?: boolean
+  icon?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   financeSpace?: boolean | Prisma.FinanceSpaceDefaultArgs<ExtArgs>
@@ -626,6 +665,7 @@ export type CategorySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   financeSpaceId?: boolean
   name?: boolean
   type?: boolean
+  icon?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   financeSpace?: boolean | Prisma.FinanceSpaceDefaultArgs<ExtArgs>
@@ -636,11 +676,12 @@ export type CategorySelectScalar = {
   financeSpaceId?: boolean
   name?: boolean
   type?: boolean
+  icon?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "financeSpaceId" | "name" | "type" | "createdAt" | "updatedAt", ExtArgs["result"]["category"]>
+export type CategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "financeSpaceId" | "name" | "type" | "icon" | "createdAt" | "updatedAt", ExtArgs["result"]["category"]>
 export type CategoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   financeSpace?: boolean | Prisma.FinanceSpaceDefaultArgs<ExtArgs>
   transactions?: boolean | Prisma.Category$transactionsArgs<ExtArgs>
@@ -664,6 +705,7 @@ export type $CategoryPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     financeSpaceId: string
     name: string
     type: $Enums.TransactionType
+    icon: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["category"]>
@@ -1095,6 +1137,7 @@ export interface CategoryFieldRefs {
   readonly financeSpaceId: Prisma.FieldRef<"Category", 'String'>
   readonly name: Prisma.FieldRef<"Category", 'String'>
   readonly type: Prisma.FieldRef<"Category", 'TransactionType'>
+  readonly icon: Prisma.FieldRef<"Category", 'String'>
   readonly createdAt: Prisma.FieldRef<"Category", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Category", 'DateTime'>
 }

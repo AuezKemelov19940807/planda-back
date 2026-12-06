@@ -15,6 +15,11 @@ export class CategoryUpdateDto {
   @IsUUID()
   id?: string;
 
+  @Field(() => String, { nullable: true })
+  @IsOptional()
+  @IsString()
+  icon?: string;
+
   @Field(() => String)
   @IsString()
   @IsNotEmpty()

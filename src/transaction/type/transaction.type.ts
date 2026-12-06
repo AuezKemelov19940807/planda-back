@@ -7,6 +7,7 @@ import {
 } from '@nestjs/graphql';
 
 import { TransactionType } from '../../generated/prisma/enums.js';
+import { TransactionCategory } from './transaction-category.type.js';
 
 registerEnumType(TransactionType, {
   name: 'TransactionType',
@@ -26,8 +27,8 @@ export class Transaction {
   @Field(() => Float)
   amount!: number;
 
-  @Field(() => String)
-  category!: string;
+  @Field(() => TransactionCategory)
+  category!: TransactionCategory;
 
   @Field(() => String, { nullable: true })
   comment!: string | null;

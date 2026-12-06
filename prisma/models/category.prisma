@@ -5,6 +5,7 @@ model Category {
   type           TransactionType
   financeSpace   FinanceSpace    @relation(fields: [financeSpaceId], references: [id], onDelete: Cascade)
   transactions   Transaction[]
+  icon           String?
   createdAt      DateTime        @default(now())
   updatedAt      DateTime        @updatedAt
 
