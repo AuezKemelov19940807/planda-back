@@ -57,6 +57,16 @@ export type FinanceSpace = Prisma.FinanceSpaceModel
  */
 export type Finance = Prisma.FinanceModel
 /**
+ * Model Task
+ * 
+ */
+export type Task = Prisma.TaskModel
+/**
+ * Model TaskProgress
+ * 
+ */
+export type TaskProgress = Prisma.TaskProgressModel
+/**
  * Model Transaction
  * 
  */

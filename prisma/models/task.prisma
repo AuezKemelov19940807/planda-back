@@ -1,0 +1,58 @@
+model Task {
+    userId         String
+    id             String         @id @default(uuid())
+    title          String
+    description    String?
+    status         TaskStatus     @default(TODO)
+    priority       TaskPriority   @default(MEDIUM)
+    trackingType   TrackingType   @default(NONE)
+    isArchived     Boolean        @default(false)
+    unit           String?
+    initialValue   Decimal?       @db.Decimal(10, 2)
+    targetValue    Decimal?       @db.Decimal(10, 2)
+    dueDate        DateTime?
+    completedAt    DateTime?
+    startDate      DateTime?
+    createdAt      DateTime       @default(now())
+    updatedAt      DateTime       @updatedAt
+    user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+    taskProgresses TaskProgress[]
+
+    @@index([userId])
+    @@index([userId, status])
+}
+
+model TaskProgress {
+    id     String   @id @default(uuid())
+    taskId String
+    value  Decimal  @db.Decimal(10, 2)
+    date   DateTime @default(now())
+    note   String?
+
+    task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+    createdAt DateTime @default(now())
+
+    @@index([taskId, date])
+}
+
+enum TrackingType {
+    NONE // Обычная задача
+    INCREASE // Увеличивать (страницы, часы)
+    DECREASE // Уменьшать (вес)
+    MAINTAIN // Поддерживать (вес, привычка)
+}
+
+enum TaskStatus {
+    TODO
+    IN_PROGRESS
+    COMPLETED
+    CANCELLED
+}
+
+enum TaskPriority {
+    LOW
+    MEDIUM
+    HIGH
+    URGENT
+}

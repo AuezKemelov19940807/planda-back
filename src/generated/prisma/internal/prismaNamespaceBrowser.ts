@@ -54,6 +54,8 @@ export const ModelName = {
   Category: 'Category',
   FinanceSpace: 'FinanceSpace',
   Finance: 'Finance',
+  Task: 'Task',
+  TaskProgress: 'TaskProgress',
   Transaction: 'Transaction',
   User: 'User'
 } as const
@@ -108,6 +110,40 @@ export const FinanceScalarFieldEnum = {
 } as const
 
 export type FinanceScalarFieldEnum = (typeof FinanceScalarFieldEnum)[keyof typeof FinanceScalarFieldEnum]
+
+
+export const TaskScalarFieldEnum = {
+  userId: 'userId',
+  id: 'id',
+  title: 'title',
+  description: 'description',
+  status: 'status',
+  priority: 'priority',
+  trackingType: 'trackingType',
+  isArchived: 'isArchived',
+  unit: 'unit',
+  initialValue: 'initialValue',
+  targetValue: 'targetValue',
+  dueDate: 'dueDate',
+  completedAt: 'completedAt',
+  startDate: 'startDate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
+
+
+export const TaskProgressScalarFieldEnum = {
+  id: 'id',
+  taskId: 'taskId',
+  value: 'value',
+  date: 'date',
+  note: 'note',
+  createdAt: 'createdAt'
+} as const
+
+export type TaskProgressScalarFieldEnum = (typeof TaskProgressScalarFieldEnum)[keyof typeof TaskProgressScalarFieldEnum]
 
 
 export const TransactionScalarFieldEnum = {

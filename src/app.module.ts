@@ -18,6 +18,9 @@ import { TransactionModule } from './transaction/transaction.module.js';
 import { CategoryService } from './category/category.service.js';
 import { CategoryResolver } from './category/category.resolver.js';
 import { CategoryModule } from './category/category.module.js';
+import { TasksService } from './tasks/tasks.service.js';
+import { TasksResolver } from './tasks/tasks.resolver.js';
+import { TasksModule } from './tasks/tasks.module.js';
 
 @Module({
   imports: [
@@ -41,8 +44,9 @@ import { CategoryModule } from './category/category.module.js';
     FinanceSpaceModule,
     TransactionModule,
     CategoryModule,
+    TasksModule,
   ],
   controllers: [AppController],
-  providers: [AppService, UsersService, FinanceService, FinanceSpaceService, FinanceSpaceResolver, CategoryService, CategoryResolver],
+  providers: [AppService, UsersService, FinanceService, FinanceSpaceService, FinanceSpaceResolver, CategoryService, CategoryResolver, TasksService, TasksResolver],
 })
 export class AppModule {}
