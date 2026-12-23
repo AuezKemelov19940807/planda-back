@@ -47,6 +47,14 @@ import { TasksModule } from './tasks/tasks.module.js';
     TasksModule,
   ],
   controllers: [AppController],
-  providers: [AppService, UsersService, FinanceService, FinanceSpaceService, FinanceSpaceResolver, CategoryService, CategoryResolver, TasksService, TasksResolver],
+  providers: [
+    AppService,
+    UsersService,
+    FinanceService,
+    FinanceSpaceService,
+    FinanceSpaceResolver,
+    CategoryService,
+    CategoryResolver,
+  ],
 })
 export class AppModule {}
