@@ -32,4 +32,12 @@ export class TasksResolver {
   ) {
     return this.tasksService.create(context.req.user!.sub, input);
   }
+
+  @Mutation(() => Boolean)
+  removeTask(
+    @Context() context: GraphQLContext,
+    @Args('taskId', { type: () => ID }) taskId: string,
+  ) {
+    return this.tasksService.remove(context.req.user!.sub, taskId);
+  }
 }

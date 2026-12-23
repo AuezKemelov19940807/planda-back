@@ -76,4 +76,53 @@ export class TasksService {
 
     return task;
   }
+
+  async delete(userId: string, taskId: string) {
+    return await prisma.task.delete({
+      where: {
+        id: taskId,
+        userId,
+      },
+    });
+  }
+
+  async remove(userId: string, taskId: string) {
+    const task = await prisma.task.findFirst({
+      where: {
+        id: taskId,
+        userId,
+      },
+    });
+
+    if (!task) {
+      throw new GraphQLError('Task not found', {
+        extensions: {
+          code: 'NOT_FOUND',
+        },
+      });
+    }
+
+    try {
+      await prisma.task.delete({
+        where: {
+          id: task.id,
+        },
+      });
+
+      return true;
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2025'
+      ) {
+        throw new GraphQLError('Task not found', {
+          extensions: {
+            code: 'NOT_FOUND',
+          },
+        });
+      }
+
+      throw error;
+    }
+  }
 }
