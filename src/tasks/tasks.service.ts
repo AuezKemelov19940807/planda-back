@@ -4,6 +4,7 @@ import { Prisma } from '../generated/prisma/client.js';
 
 import { prisma } from '../lib/prisma.js';
 import { TaskCreateDto } from './dto/create.task.js';
+import { TaskUpdateDto } from './dto/update.task.js';
 
 @Injectable()
 export class TasksService {
@@ -77,11 +78,30 @@ export class TasksService {
     return task;
   }
 
-  async delete(userId: string, taskId: string) {
-    return await prisma.task.delete({
+  async update(userId: string, taskId: string, input: TaskUpdateDto) {
+    const task = await prisma.task.findFirst({
       where: {
         id: taskId,
         userId,
+        isArchived: false,
+      },
+    });
+
+    if (!task) {
+      throw new GraphQLError('Task not found', {
+        extensions: {
+          code: 'NOT_FOUND',
+        },
+      });
+    }
+
+    return prisma.task.update({
+      where: {
+        id: task.id,
+      },
+      data: {
+        ...input,
+        title: input.title?.trim(),
       },
     });
   }

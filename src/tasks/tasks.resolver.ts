@@ -6,6 +6,7 @@ import { TaskCreateDto } from './dto/create.task.js';
 import { TaskType } from './type/task.type.js';
 import { GqlAuthGuard } from '../auth/gql-auth.guard.js';
 import type { GraphQLContext } from '../auth/type/graphql-context.js';
+import { TaskUpdateDto } from './dto/update.task.js';
 
 @Resolver(() => TaskType)
 @UseGuards(GqlAuthGuard)
@@ -39,5 +40,14 @@ export class TasksResolver {
     @Args('taskId', { type: () => ID }) taskId: string,
   ) {
     return this.tasksService.remove(context.req.user!.sub, taskId);
+  }
+
+  @Mutation(() => TaskType)
+  updateTask(
+    @Context() context: GraphQLContext,
+    @Args('taskId', { type: () => ID }) taskId: string,
+    @Args('input') input: TaskUpdateDto,
+  ) {
+    return this.tasksService.update(context.req.user!.sub, taskId, input);
   }
 }
