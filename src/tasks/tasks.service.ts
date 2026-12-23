@@ -56,4 +56,24 @@ export class TasksService {
       throw error;
     }
   }
+
+  async findOne(userId: string, taskId: string) {
+    const task = await prisma.task.findFirst({
+      where: {
+        id: taskId,
+        userId,
+        isArchived: false,
+      },
+    });
+
+    if (!task) {
+      throw new GraphQLError('Task not found', {
+        extensions: {
+          code: 'NOT_FOUND',
+        },
+      });
+    }
+
+    return task;
+  }
 }

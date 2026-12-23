@@ -1,4 +1,4 @@
-import { Args, Resolver, Mutation, Context, Query } from '@nestjs/graphql';
+import { Args, Resolver, Mutation, Context, Query, ID } from '@nestjs/graphql';
 import { UseGuards } from '@nestjs/common';
 
 import { TasksService } from './tasks.service.js';
@@ -15,6 +15,14 @@ export class TasksResolver {
   @Query(() => [TaskType])
   getTasks(@Context() context: GraphQLContext) {
     return this.tasksService.getAll(context.req.user!.sub);
+  }
+
+  @Query(() => TaskType)
+  getTask(
+    @Context() context: GraphQLContext,
+    @Args('taskId', { type: () => ID }) taskId: string,
+  ) {
+    return this.tasksService.findOne(context.req.user!.sub, taskId);
   }
 
   @Mutation(() => TaskType)
